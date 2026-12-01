@@ -138,7 +138,7 @@ Four configuration files are provided in the config subfolder:
 - `config/rls_aus_reg_eco.yaml` — Ecological-indicator prediction configuration for three targets on `auspredgrid_eco.csv`. It points to dated checkpoints and is not configured for labelled-data training.
 
 
-The same config file is used for training in inference. Set `run.inference` accordingly (NB: in older config files, `run.predict` is used; you need to replace it with `run.inference`), and provide a checkpoint in `run.checkpoint_path`. For testing purposes, using `run.testing: true` produces all relevant metrics.
+The same config file is used for training in inference. Set `run.inference` accordingly (NB: in older config files, `run.predict` is used; you need to replace it with `run.inference`), and provide a checkpoint in `run.checkpoint_path`. For testing purposes, use `run.testing: true` in addition to `run.predict: true` to produce all relevant metrics.
 
 The paper repeats each model five times with different seeds. Use seeds 1-5 for every compared model family and task using hydra multirun, e.g.
 ```bash
@@ -161,6 +161,8 @@ The foundation model has four ResNet-18 branches and reconstructs randomly maske
 ### Presence/absence
 
 `rls_aus_binned.py` runs classification when `data.mask_inputs <= 0`. The available `config/rls_aus_binned_pa.yaml` is configured for inference on `auspredgrid.csv`, with two classes for each of 817 species. For training and testing, use `data.dataset_name: database_common.csv`.
+
+For PA prediction-grid inference (`run.testing=false`), `rls_aus_binned.py` reads a `testF1*.csv` from the checkpoint's parent directory to recover the threshold. Either reproduce it by running the testing phase first or get it from the `output_predictions.zip` archive's corresponding checkpoint subfolder.
 
 
 ### Biomass regression
