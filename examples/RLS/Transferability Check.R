@@ -12,7 +12,7 @@ matched_species  <- TRUE   # TRUE: only species with a gain in all three bins
 distance_bins    <- c("near", "mid", "far")
 
 # ---- Data --------------------------------------------------------------
-database <- read.csv(file.path(base_path, "inputs/australia/database_common.csv"),
+database <- read.csv(file.path(base_path, "inputs/inputs_files/database_common.csv"),
                      row.names = 1, check.names = FALSE)
 env      <- read.csv(file.path(base_path, "xgb/X_compound_values_mm.csv"),
                      row.names = 1, check.names = FALSE)
@@ -74,7 +74,7 @@ gain_by_seed <- function(ids) {
   rows <- match(ids, test_ids)
   sapply(species, function(sp) {
     obs <- as.numeric(presence[rows, sp])
-    # sapply(seq_along(seeds), function(k)
+    sapply(seq_along(seeds), function(k)
       cbi(obs, predictions$transductive[[k]][rows, sp]) -
         cbi(obs, predictions$inductive[[k]][rows, sp]))
   })
@@ -97,8 +97,8 @@ gain_summary <- data.frame(bin = distance_bins,
                            row.names = NULL)
 print(gain_summary, digits = 3)
 
-# ---- Do the terciles differ? Kruskal-Wallis + Dunn post-hoc ------------
-use_seeds <- TRUE
+# ---- Do the terciles differ? Dunn post-hoc ------------
+use_seeds <- FALSE
 
 long <- do.call(rbind, lapply(distance_bins, function(bin) {
   m <- seed_gains[[bin]][, names(gains[[bin]]), drop = FALSE]   # species kept in the summary
