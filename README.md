@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 This document is a reproduction guide for "Transductive learning of the seascape reveals conservation blind spots for rare and threatened reef fishes" (publication link: to be added). The associated data and intermediate products are archived at [Zenodo](https://doi.org/10.5281/zenodo.24679887).
 
@@ -132,12 +132,11 @@ distance (Figure S5), distinctiveness, PCA, and assemblage analyses.
 
 Four configuration files are provided in the config subfolder:
 
-```markdown
 - `config/rls_aus_fm.yaml` — Foundation-model configuration for masked reconstruction across the four raster modalities. It uses 50% masking with 8 × 8 patches and is intended for pretraining, not supervised prediction.
 - `config/rls_aus_binned_pa.yaml` — Presence/absence prediction configuration for the 817 species on `auspredgrid.csv`, with two output classes per species. It points to a checkpoint for grid inference.
 - `config/rls_aus_reg.yaml` — Biomass regression configuration for 817 species using `biomass_lognorm.csv`. It is set up without pretrained branch checkpoints; set the seed and run options for the intended experiment.
 - `config/rls_aus_reg_eco.yaml` — Ecological-indicator prediction configuration for three targets on `auspredgrid_eco.csv`. It points to dated checkpoints and is not configured for labelled-data training.
-```
+
 
 The same config file is used for training in inference. Set `run.inference` accordingly (NB: in older config files, `run.predict` is used; you need to replace it with `run.inference`), and provide a checkpoint in `run.checkpoint_path`. For testing purposes, using `run.testing: true` produces all relevant metrics.
 
