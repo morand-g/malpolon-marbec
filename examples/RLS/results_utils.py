@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib import colors
 from matplotlib.patches import Patch
 import plotly.express as px
+plt.rcParams['svg.fonttype'] = 'none'
 
 import geopandas as gpd
 
@@ -52,7 +53,8 @@ def export_map(predictions_mean, predictions_ci, var_name, out_path, filename):
 
 
 def convert_to_png(input_dir, input_file, colormap, species = False,
-                   uncertainty_threshold = 0.05, relative_threshold = False, crop = None, hatch_color='black', hatch_size=20, title_coords = (0.05, 0.95)):
+                   uncertainty_threshold = 0.05, relative_threshold = False, crop = None, hatch_color='black', hatch_size=20, title_coords = (0.05, 0.95),
+                   format="png"):
 
     date = input_file.split('_')[-1].replace('.tif', '')
 
@@ -130,9 +132,19 @@ def convert_to_png(input_dir, input_file, colormap, species = False,
 
 
         # Plot colorbar
+
+        
+
+        # Vertical cbar (sr and uicn_sr)
+        #cax = fig.add_axes([0, 0, 0.1, 1])
+        #cbar = fig.colorbar(ret, ax=cax)
+
+        # Horizontal cbar (species PA)
         cax = fig.add_axes([-0.07, 0.12, 0.5, 0.2])
-        cax.set_axis_off()  
         cbar = fig.colorbar(ret, ax=cax, orientation='horizontal')#, fraction=0.05, pad=0.01)
+        
+        cax.set_axis_off()  
+        
         cbar.ax.tick_params(labelsize=40)
         cbar.ax.tick_params(length=10, width=2)
 
@@ -157,9 +169,7 @@ def convert_to_png(input_dir, input_file, colormap, species = False,
                     fontsize=40,
                 )
         
-        
-
-        plt.savefig(Path(input_dir) / input_file.replace('.tif', '.png'), bbox_inches='tight', pad_inches=0)
+        plt.savefig(Path(input_dir) / input_file.replace('.tif', '.' + format), bbox_inches='tight', pad_inches=0)
 
 
 
@@ -198,7 +208,7 @@ def blindspots_map(input_dir, input_file, crop = None, cmap = 'turbo'):
         crop_h = crop_top - crop_bottom
 
         print(f"Crop extent: left={crop_left}, right={crop_right}, bottom={crop_bottom}, top={crop_top}")
-        fig = plt.figure(frameon=False, figsize=(10, 10 * crop_h / crop_w))
+        fig = plt.figure(frameon=False, figsize=(20, 20 * crop_h / crop_w))
         ax = fig.add_axes([0., 0., 1., 1.])
         ax.set_axis_off()
 
@@ -244,6 +254,7 @@ def blindspots_map(input_dir, input_file, crop = None, cmap = 'turbo'):
             framealpha=0.9
         )
         
+        plt.savefig("./blindspots.svg")
         plt.show()
 
 
