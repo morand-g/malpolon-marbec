@@ -12,7 +12,7 @@ matched_species  <- TRUE   # TRUE: only species with a gain in all three bins
 distance_bins    <- c("near", "mid", "far")
 
 # ---- Data --------------------------------------------------------------
-database <- read.csv(file.path(base_path, "inputs/inputs_files/database_common.csv"),
+database <- read.csv(file.path(base_path, "inputs/australia/database_common.csv"),
                      row.names = 1, check.names = FALSE)
 env      <- read.csv(file.path(base_path, "xgb/X_compound_values_mm.csv"),
                      row.names = 1, check.names = FALSE)
@@ -96,6 +96,8 @@ gain_summary <- data.frame(bin = distance_bins,
                            median_gain = sapply(gains, median),
                            row.names = NULL)
 print(gain_summary, digits = 3)
+
+write.csv(as.data.frame(gains), "transferability_numbers.csv")
 
 # ---- Do the terciles differ? Dunn post-hoc ------------
 use_seeds <- FALSE
