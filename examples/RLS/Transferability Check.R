@@ -97,7 +97,7 @@ gain_summary <- data.frame(bin = distance_bins,
                            row.names = NULL)
 print(gain_summary, digits = 3)
 
-write.csv(as.data.frame(gains), "transferability_numbers.csv")
+#write.csv(as.data.frame(gains), "transferability_numbers.csv")
 
 # ---- Do the terciles differ? Dunn post-hoc ------------
 use_seeds <- FALSE
